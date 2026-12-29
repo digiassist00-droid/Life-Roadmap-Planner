@@ -1,8 +1,55 @@
-{ "app": "life-roadmap-planner", "entries": [
-  { "version": "1.2.0", "date": "2026-12-29", "title": "Ready for every screen", "type": "improved", "published": false,
-    "bullets": ["Neater spacing and alignment on phones, tablets and computers.", "The app now shows its version in the menu.", "Works in any screen orientation."] },
-  { "version": "1.1.0", "date": "2026-12-29", "title": "A smoother, more premium look", "type": "improved", "published": false,
-    "bullets": ["New progress ring on your dashboard.", "Smoother animations and transitions.", "Cleaner colours in Light and Dark mode."] },
-  { "version": "1.0.0", "date": "2026-12-29", "title": "A fresh look for your Life Roadmap", "type": "new", "published": false,
-    "bullets": ["New Light and Dark mode.", "Cleaner, more compact layout on phones.", "Monthly repeating goals now land on the right day.", "Exports no longer include your AI key or Sheets link."] }
-] }
+{
+ "app": "life-roadmap-planner",
+ "entries": [
+  {
+   "version": "1.2.1",
+   "date": "2026-12-29",
+   "title": "One language at a time",
+   "type": "fixed",
+   "published": false,
+   "bullets": [
+    "In English mode, everything now shows in English — including the starter categories and sample goals.",
+    "In Taglish mode, labels and buttons are now in Taglish.",
+    "Fixed \"1 milestones\" — it now reads \"1 milestone\".",
+    "AI Coach replies now follow your selected language."
+   ]
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-12-29",
+   "title": "Ready for every screen",
+   "type": "improved",
+   "published": false,
+   "bullets": [
+    "Neater spacing and alignment on phones, tablets and computers.",
+    "The app now shows its version in the menu.",
+    "Works in any screen orientation."
+   ]
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-12-29",
+   "title": "A smoother, more premium look",
+   "type": "improved",
+   "published": false,
+   "bullets": [
+    "New progress ring on your dashboard.",
+    "Smoother animations and transitions.",
+    "Cleaner colours in Light and Dark mode."
+   ]
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "title": "A fresh look for your Life Roadmap",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "New Light and Dark mode.",
+    "Cleaner, more compact layout on phones.",
+    "Monthly repeating goals now land on the right day.",
+    "Exports no longer include your AI key or Sheets link."
+   ]
+  }
+ ]
+}

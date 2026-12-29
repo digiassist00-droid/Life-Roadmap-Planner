@@ -4,7 +4,7 @@
      since `new Notification()` from a page context is not allowed there —
      it must go through a ServiceWorkerRegistration)
 */
-const CACHE_VERSION = 'landas-1.2.0';
+const CACHE_VERSION = 'landas-1.2.1';
 const CORE_ASSETS = [
   '/',
   '/index.html',
