@@ -714,6 +714,41 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; animation-delay:0ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
   }
+  /* ---- Alerts (bell + panel) ---- */
+  .toast{ width:max-content; max-width:calc(100vw - 24px); }
+  .alert-bell{ position:fixed; top:14px; right:18px; z-index:130; width:46px; height:46px; border-radius:14px; background:var(--ink-2); border:1px solid var(--line); color:var(--text-light); display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; box-shadow:var(--shadow); transition:transform .25s var(--spring), border-color .2s; }
+  .alert-bell:hover{ transform:translateY(-1px); border-color:var(--accent); } .alert-bell:active{ transform:scale(.92); }
+  .alert-bell .badge{ position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--red); color:#fff; font:700 11px/20px var(--font); text-align:center; box-shadow:0 0 0 2px var(--ink-2); }
+  .alert-bell .badge[hidden]{ display:none; }
+  .alert-bell.urgent{ animation:bellRing 2.4s ease-in-out infinite; }
+  @keyframes bellRing{ 0%,88%,100%{ transform:rotate(0);} 90%{transform:rotate(-14deg);} 93%{transform:rotate(12deg);} 96%{transform:rotate(-8deg);} }
+  @media (prefers-reduced-motion:reduce){ .alert-bell.urgent{ animation:none; } }
+  .alert-backdrop{ position:fixed; inset:0; z-index:160; background:rgba(0,0,0,.35); display:none; }
+  .alert-backdrop.show{ display:block; }
+  .alert-panel{ position:fixed; z-index:170; top:70px; right:18px; width:min(420px, calc(100vw - 24px)); max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px); display:none; flex-direction:column; background:var(--ink-2); color:var(--text-light); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.3); overflow:hidden; }
+  .alert-panel.show{ display:flex; animation:modalIn .2s ease; }
+  .alert-head{ display:flex; align-items:center; gap:10px; padding:16px 18px 12px; border-bottom:1px solid var(--line); }
+  .alert-head h3{ margin:0; font-size:16px; flex:1; font-family:var(--font-h); }
+  .alert-x{ background:none; border:0; color:var(--muted); font-size:18px; cursor:pointer; padding:4px 8px; border-radius:8px; }
+  .alert-body{ overflow-y:auto; padding:10px 12px 12px; flex:1; }
+  .alert-sec{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:10px 6px 6px; font-weight:700; }
+  .alert-item{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:12px; border:1px solid var(--line); margin-bottom:8px; border-left-width:4px; }
+  .alert-item.sev-overdue{ border-left-color:var(--red); } .alert-item.sev-today{ border-left-color:var(--p-high); } .alert-item.sev-soon{ border-left-color:var(--yellow); }
+  .alert-ico{ font-size:20px; line-height:1.2; }
+  .alert-main{ flex:1; min-width:0; cursor:pointer; }
+  .alert-title{ font-weight:700; font-size:14px; overflow-wrap:anywhere; }
+  .alert-msg{ font-size:12.5px; color:var(--muted); margin-top:2px; }
+  .alert-acts{ display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .alert-acts button{ font:600 12px var(--font); padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text-light); cursor:pointer; min-height:32px; }
+  .alert-acts button.pri{ background:var(--accent); color:var(--accent-ink,#fff); border-color:transparent; }
+  .alert-empty{ text-align:center; padding:30px 16px; color:var(--muted); font-size:14px; }
+  .alert-empty .big{ font-size:36px; margin-bottom:6px; }
+  .alert-foot{ border-top:1px solid var(--line); padding:12px 16px; display:flex; flex-direction:column; gap:8px; font-size:13px; }
+  .alert-foot label{ display:flex; align-items:center; gap:8px; cursor:pointer; }
+  .alert-foot .row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .alert-foot .linkbtn{ background:none; border:0; color:var(--blue); font:600 12.5px var(--font); text-align:left; padding:2px 0; cursor:pointer; }
+  @media (max-width:880px){ .alert-bell{ top:12px; right:12px; width:44px; height:44px; } .alert-panel{ top:auto; bottom:0; right:0; left:0; width:100%; max-height:82vh; max-height:82dvh; border-radius:20px 20px 0 0; padding-bottom:env(safe-area-inset-bottom); } .alert-panel.show{ animation:sheetUp .25s ease; } }
+  @keyframes sheetUp{ from{ transform:translateY(40px); opacity:0; } to{ transform:none; opacity:1; } }
 </style>
 </head>
 <body>
@@ -725,7 +760,7 @@
   <aside class="sidebar" id="sidebar" aria-label="Navigation">
     <div class="brand" onclick="goDashboard()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDashboard();}">
       <div class="mark" aria-hidden="true"><img src="data:image/png;base64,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" alt="" width="38" height="38"></div>
-      <div><h1 id="brand-title">Ang Aking Landas</h1><p id="brand-sub"><span id="brand-sub-t">Life Roadmap Planner</span> <span class="ver">v1.2.2</span></p></div>
+      <div><h1 id="brand-title">Ang Aking Landas</h1><p id="brand-sub"><span id="brand-sub-t">Life Roadmap Planner</span> <span class="ver">v1.3.0</span></p></div>
     </div>
 
     <div class="lang-switch" id="grp-lang" role="group" aria-label="Language">
@@ -1313,6 +1348,13 @@ function writeLogSheet_(ss, count) {
   </div>
 </div>
 
+<button class="alert-bell" id="alert-bell" aria-haspopup="dialog" aria-expanded="false" aria-label="Alerts" onclick="toggleAlertPanel()">🔔<span class="badge" id="alert-badge" hidden>0</span></button>
+<div class="alert-backdrop" id="alert-backdrop" onclick="closeAlertPanel()"></div>
+<div class="alert-panel" id="alert-panel" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+  <div class="alert-head"><h3 id="alert-title">Alerts</h3><button class="alert-x" id="alert-close" aria-label="Close" onclick="closeAlertPanel()">✕</button></div>
+  <div class="alert-body" id="alert-body"></div>
+  <div class="alert-foot" id="alert-foot"></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1517,6 +1559,156 @@ const STRINGS = {
     calDayDetailAdd:'+ Add Milestone Here', calDayEmpty:'No milestones on this date.', viewEditMs:'View / Edit →',
   }
 };
+/* ============================================================
+   ALERTS  — in-app alert centre (bell + panel). Works offline, no permission needed.
+   Types: overdue, due today, due soon, streak at risk. Snooze = hidden until tomorrow.
+   ============================================================ */
+Object.assign(STRINGS.tl, {
+  alertsTitle:'Mga Alerto', alertsAria:'Mga alerto', alertsClose:'Isara',
+  alSecOverdue:'Late na', alSecToday:'Due ngayon', alSecSoon:'Malapit na',
+  alOverdueMsg:(n)=>`Lampas na ng ${n} araw`, alTodayMsg:'Target ngayong araw!', alSoonMsg:(n)=>n===1?'Bukas ang target':`${n} araw na lang`,
+  alStreak:(n)=>`🔥 Nanganganib ang ${n}-streak mo`, alOpen:'Buksan', alDone:'✓ Tapos na', alSnooze:'⏰ Mamaya na (bukas)',
+  alEmpty:'Wala kang alerto. Ayos ang takbo mo! 🎉', alSnoozed:(n)=>`${n} naka-snooze`, alShowSnoozed:'Ibalik ang mga naka-snooze',
+  alPrefOverdue:'Late na', alPrefToday:'Due ngayon', alPrefSoon:'Malapit na', alPrefLaunch:'Ipakita ang buod pagbukas ng app',
+  alPush:'🔔 I-on ang paalala sa device (notification)', alPushOn:'✓ Naka-on ang paalala sa device',
+  alLaunch:(o,d,s)=>`🔔 ${[o?`${o} late`:'',d?`${d} due ngayon`:'',s?`${s} malapit na`:''].filter(Boolean).join(' · ')}`, alView:'Tingnan',
+  alMarkedDone:'✓ Natapos na!'
+});
+Object.assign(STRINGS.en, {
+  alertsTitle:'Alerts', alertsAria:'Alerts', alertsClose:'Close',
+  alSecOverdue:'Overdue', alSecToday:'Due today', alSecSoon:'Due soon',
+  alOverdueMsg:(n)=>n===1?'1 day overdue':`${n} days overdue`, alTodayMsg:'Target date is today!', alSoonMsg:(n)=>n===1?'Due tomorrow':`Due in ${n} days`,
+  alStreak:(n)=>`🔥 Your ${n}-streak is at risk`, alOpen:'Open', alDone:'✓ Mark done', alSnooze:'⏰ Snooze until tomorrow',
+  alEmpty:'No alerts. You\'re on track! 🎉', alSnoozed:(n)=>`${n} snoozed`, alShowSnoozed:'Restore snoozed alerts',
+  alPrefOverdue:'Overdue', alPrefToday:'Due today', alPrefSoon:'Due soon', alPrefLaunch:'Show a summary when the app opens',
+  alPush:'🔔 Turn on device reminders (notifications)', alPushOn:'✓ Device reminders are on',
+  alLaunch:(o,d,s)=>`🔔 ${[o?`${o} overdue`:'',d?`${d} due today`:'',s?`${s} due soon`:''].filter(Boolean).join(' · ')}`, alView:'View',
+  alMarkedDone:'✓ Marked done!'
+});
+function alertSettings(){
+  const s = DATA.settings;
+  if(!s.alerts || typeof s.alerts!=='object') s.alerts = {};
+  const a = s.alerts;
+  ['overdue','today','soon','launch'].forEach(k=>{ if(typeof a[k]!=='boolean') a[k]=true; });
+  if(!a.snooze || typeof a.snooze!=='object') a.snooze = {};
+  return a;
+}
+function computeAlerts(){
+  const a = alertSettings(), today = todayStr(), out = [], snoozed = [];
+  DATA.categories.forEach(c=>(c.milestones||[]).forEach(m=>{
+    if(!m.targetDate) return;
+    const st = effectiveStatus(m); if(st==='done'||st==='failed') return;
+    const days = daysBetween(today, m.targetDate);
+    const lead = Math.max(1, m.reminderLeadDays||3);
+    let type = null;
+    if(days<0) type='overdue'; else if(days===0) type='today'; else if(days<=lead) type='soon';
+    if(!type) return;
+    const item = { id:m.id, type, days, m, c, key:type+':'+m.id };
+    const until = a.snooze[item.key];
+    if(until && until>today){ snoozed.push(item); return; }
+    if(!a[type]) return;
+    out.push(item);
+  }));
+  const rank = {overdue:0,today:1,soon:2};
+  out.sort((x,y)=> rank[x.type]-rank[y.type] || x.days-y.days);
+  return { list:out, snoozed };
+}
+function alertStreakNote(m){
+  if(m.recurrence && m.recurrence.type!=='none' && m.streak && m.streak.count>0) return t('alStreak', m.streak.count);
+  return '';
+}
+function updateAlertBell(){
+  const bell = document.getElementById('alert-bell'); if(!bell || !DATA) return;
+  const { list } = computeAlerts();
+  const b = document.getElementById('alert-badge');
+  b.hidden = list.length===0; b.textContent = list.length>99?'99+':String(list.length);
+  bell.classList.toggle('urgent', list.some(x=>x.type!=='soon'));
+  bell.setAttribute('aria-label', t('alertsAria') + (list.length? ` (${list.length})`:''));
+}
+function alertSecLabel(type){ return type==='overdue'?t('alSecOverdue'):type==='today'?t('alSecToday'):t('alSecSoon'); }
+function renderAlertPanel(){
+  const a = alertSettings(); const { list, snoozed } = computeAlerts();
+  document.getElementById('alert-title').textContent = t('alertsTitle');
+  document.getElementById('alert-close').setAttribute('aria-label', t('alertsClose'));
+  const body = document.getElementById('alert-body'); body.innerHTML='';
+  if(!list.length){
+    body.innerHTML = `<div class="alert-empty"><div class="big">✅</div>${escapeHTML(t('alEmpty'))}</div>`;
+  } else {
+    let last = null;
+    list.forEach(it=>{
+      if(it.type!==last){ const h=document.createElement('div'); h.className='alert-sec'; h.textContent=alertSecLabel(it.type); body.appendChild(h); last=it.type; }
+      const msg = it.type==='overdue'? t('alOverdueMsg',-it.days) : it.type==='today'? t('alTodayMsg') : t('alSoonMsg',it.days);
+      const note = alertStreakNote(it.m);
+      const row = document.createElement('div'); row.className='alert-item sev-'+it.type;
+      row.innerHTML = `<div class="alert-ico" aria-hidden="true">${escapeHTML(it.c.icon||'🎯')}</div>
+        <div class="alert-main" data-open="${escapeHTML(it.id)}"><div class="alert-title">${escapeHTML(it.m.title)}</div>
+        <div class="alert-msg">${escapeHTML(it.c.name)} · ${escapeHTML(fmtDate(it.m.targetDate))} · ${escapeHTML(msg)}${note?'<br>'+escapeHTML(note):''}</div>
+        <div class="alert-acts"><button type="button" class="pri" data-act="open">${escapeHTML(t('alOpen'))}</button><button type="button" data-act="done">${escapeHTML(t('alDone'))}</button><button type="button" data-act="snooze">${escapeHTML(t('alSnooze'))}</button></div></div>`;
+      row.querySelector('.alert-main').addEventListener('click', (e)=>{
+        const act = e.target.getAttribute && e.target.getAttribute('data-act');
+        if(act==='done'){ alertMarkDone(it.id); return; }
+        if(act==='snooze'){ alertSnooze(it.key); return; }
+        closeAlertPanel(); openMilestoneModal(it.id);
+      });
+      body.appendChild(row);
+    });
+  }
+  const foot = document.getElementById('alert-foot'); foot.innerHTML='';
+  const prefs = document.createElement('div'); prefs.className='row';
+  [['overdue','alPrefOverdue'],['today','alPrefToday'],['soon','alPrefSoon'],['launch','alPrefLaunch']].forEach(([k,lbl])=>{
+    const l=document.createElement('label'); const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!a[k];
+    cb.addEventListener('change',()=>{ a[k]=cb.checked; persist(); updateAlertBell(); renderAlertPanel(); });
+    l.appendChild(cb); l.appendChild(document.createTextNode(t(lbl))); prefs.appendChild(l);
+  });
+  foot.appendChild(prefs);
+  if(snoozed.length){
+    const b=document.createElement('button'); b.type='button'; b.className='linkbtn'; b.textContent = `${t('alSnoozed',snoozed.length)} — ${t('alShowSnoozed')}`;
+    b.onclick=()=>{ a.snooze={}; persist(); updateAlertBell(); renderAlertPanel(); }; foot.appendChild(b);
+  }
+  if(typeof Notification!=='undefined' && Notification.permission!=='denied'){
+    const on = DATA.settings.notifications.enabled && Notification.permission==='granted';
+    const b=document.createElement('button'); b.type='button'; b.className='linkbtn'; b.textContent = on? t('alPushOn') : t('alPush');
+    if(!on) b.onclick=async()=>{ await toggleNotifications(); renderAlertPanel(); }; else b.disabled=true;
+    foot.appendChild(b);
+  }
+}
+function toggleAlertPanel(){ document.getElementById('alert-panel').classList.contains('show') ? closeAlertPanel() : openAlertPanel(); }
+function openAlertPanel(){
+  renderAlertPanel();
+  const tt=document.getElementById('toast'); if(tt) tt.classList.remove('show');
+  document.getElementById('alert-panel').classList.add('show'); document.getElementById('alert-backdrop').classList.add('show');
+  document.getElementById('alert-bell').setAttribute('aria-expanded','true');
+  setTimeout(()=>{ const c=document.getElementById('alert-close'); c&&c.focus(); },50);
+}
+function closeAlertPanel(){
+  document.getElementById('alert-panel').classList.remove('show'); document.getElementById('alert-backdrop').classList.remove('show');
+  const b=document.getElementById('alert-bell'); b.setAttribute('aria-expanded','false');
+}
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape' && document.getElementById('alert-panel') && document.getElementById('alert-panel').classList.contains('show')) closeAlertPanel(); });
+async function alertSnooze(key){
+  alertSettings().snooze[key] = addDays(1);
+  await persist(); updateAlertBell(); renderAlertPanel();
+}
+async function alertMarkDone(id){
+  const f = findMilestone(id); if(!f) return;
+  const m=f.m, prev=effectiveStatus(m);
+  if(m.subtasks && m.subtasks.length) m.subtasks.forEach(s=>s.done=true);
+  m.status='done';
+  reconcileMilestoneStatus(m, prev, f.c);
+  await persist(); renderAll(); updateAlertBell(); renderAlertPanel(); showToast(t('alMarkedDone'));
+}
+function cleanupAlertSnoozes(){
+  const a=alertSettings(), today=todayStr(); Object.keys(a.snooze).forEach(k=>{ if(a.snooze[k]<=today) delete a.snooze[k]; });
+}
+function showLaunchAlertSummary(){
+  const a=alertSettings(); if(!a.launch) return;
+  if(document.getElementById('alert-panel').classList.contains('show')) return;
+  const { list } = computeAlerts();
+  const o=list.filter(x=>x.type==='overdue').length, d=list.filter(x=>x.type==='today').length, s=list.filter(x=>x.type==='soon').length;
+  if(!(o||d||s)) return;
+  showToastWithAction(t('alLaunch',o,d,s), t('alView'), ()=>openAlertPanel());
+}
+
 function t(key, ...args){
   const dict = STRINGS[(DATA&&DATA.settings&&DATA.settings.lang)||'tl'];
   const v = dict[key];
@@ -2217,6 +2409,7 @@ function renderAll(){
   else if(currentView==='timeline') renderTimeline();
   else if(currentView==='search') renderSearch();
   else if(currentView==='insights') renderInsights();
+  try{ updateAlertBell(); }catch(_){}
 }
 
 /* ============================================================
@@ -4528,6 +4721,7 @@ async function init(){
   applyStaticStrings();
   goDashboard();
   updateNotifButton();
+  try{ cleanupAlertSnoozes(); updateAlertBell(); setTimeout(showLaunchAlertSummary, 1500); setInterval(updateAlertBell, 60*1000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ cleanupAlertSnoozes(); updateAlertBell(); } }); }catch(_){}
   // reminder check on load + every 15 min
   setTimeout(()=>checkReminders(false), 3000);
   setInterval(()=>checkReminders(false), 15*60*1000);

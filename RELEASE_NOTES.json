@@ -2,6 +2,19 @@
  "app": "life-roadmap-planner",
  "entries": [
   {
+   "version": "1.3.0",
+   "date": "2026-12-29",
+   "title": "Alerts for your goals",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "New bell at the top shows how many goals are overdue, due today or due soon.",
+    "Open an alert to jump to the goal, mark it done, or snooze it until tomorrow.",
+    "A quick summary appears when you open the app.",
+    "Choose which alerts you want to see. Works in English and Taglish."
+   ]
+  },
+  {
    "version": "1.2.2",
    "date": "2026-12-29",
    "title": "Menu fits the whole screen",
