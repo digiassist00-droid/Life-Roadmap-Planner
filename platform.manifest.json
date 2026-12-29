@@ -1,7 +1,7 @@
 {
   "app_id": "life-roadmap-planner",
   "name": "Life Roadmap Planner (Ang Aking Landas)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "integration_level": "L0",
   "stack": "Static single-file PWA (HTML/CSS/JS), localStorage, service worker; hosted on Vercel",
   "config": {

@@ -2,6 +2,18 @@
  "app": "life-roadmap-planner",
  "entries": [
   {
+   "version": "1.2.2",
+   "date": "2026-12-29",
+   "title": "Menu fits the whole screen",
+   "type": "fixed",
+   "published": false,
+   "bullets": [
+    "The side menu is no longer cut off when you scroll or use a short window.",
+    "Cleaner row of summary numbers on your dashboard.",
+    "Fixed a doubled arrow on the Install App button."
+   ]
+  },
+  {
    "version": "1.2.1",
    "date": "2026-12-29",
    "title": "One language at a time",

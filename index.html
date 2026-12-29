@@ -45,11 +45,13 @@
 
   .app{ display:grid; grid-template-columns: 300px 1fr; min-height:100vh; min-width:0; }
 
-  .sidebar{ background: var(--ink-2); border-right:1px solid var(--line); padding:24px 20px; display:flex; flex-direction:column; gap:22px; position:sticky; top:0; height:100vh; overflow-y:auto; min-width:0; }
+  .sidebar{ background: var(--ink-2); border-right:1px solid var(--line); padding:24px 20px; display:flex; flex-direction:column; gap:22px; position:fixed; top:0; left:0; bottom:0; width:300px; height:100vh; height:100dvh; max-height:100%; overflow-y:auto; overscroll-behavior:contain; min-width:0; z-index:100; }
+  #main-content{ grid-column:2; min-width:0; }
 
   @media (max-width: 880px){
     .app{ grid-template-columns: 1fr; }
-    .sidebar{ position: fixed; top:0; left:0; height:100vh; width:280px; z-index:150; transform:translateX(-100%); transition:transform .25s ease; border-right:1px solid var(--line); }
+    #main-content{ grid-column:1; }
+    .sidebar{ position: fixed; top:0; left:0; bottom:0; height:100vh; height:100dvh; width:280px; padding-bottom:max(24px, env(safe-area-inset-bottom)); z-index:150; transform:translateX(-100%); transition:transform .25s ease; border-right:1px solid var(--line); }
     .sidebar.open{ transform:translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.5); }
     .sidebar-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:140; display:none; }
     .sidebar-backdrop.show{ display:block; }
@@ -121,7 +123,9 @@
   .chip.on{ background:var(--paper); color:var(--text-dark); border-color:var(--paper); }
 
   .stat-strip{ display:grid; grid-template-columns: repeat(4,1fr); gap:1px; background: var(--line); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; margin-bottom:32px; }
-  @media (max-width:700px){ .stat-strip{ grid-template-columns: repeat(2,1fr);} }
+  #stat-strip{ grid-template-columns: repeat(5,1fr); }
+  @media (max-width:700px){ .stat-strip, #stat-strip{ grid-template-columns: repeat(2,1fr);} }
+  @media (max-width:700px){ .stat-strip > :last-child:nth-child(odd){ grid-column:1/-1; } }
   .stat{ background: var(--ink-2); padding:18px 20px; }
   .stat .num{ font-family:var(--font); font-size:26px; font-weight:700; line-height:1; }
   .stat .lab{ font-size:11.5px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.6px;}
@@ -721,7 +725,7 @@
   <aside class="sidebar" id="sidebar" aria-label="Navigation">
     <div class="brand" onclick="goDashboard()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goDashboard();}">
       <div class="mark" aria-hidden="true"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAFv0lEQVR4nO2dPWwcRRiGn3MSJLfRSTRRsJEbH0ICQSQUShpoSBtRIIpI1FGKuKGiuRTItSUKREHlxmmgoU3jINzYTnHizojGkkVryZEVCjPnvbn539ndmd19mpx379aX9/3eb2Z31ncDIvLhe+++iXm8VPnz8K9BrGOVOlBXBLdRxpCgF/bCqwkxwusFvfB2Tk4v+PfsH2ddV1yf2Ivvzu3hHWetnAzoxffH1QRjVHrhwzg5vVj42dSStAnoxY+HKQ3OY0BPNSgN6Ku/HO+8/dbSNl0KlnpTqPibz14otx8/vR9yuOyRxwGBPB4s/BAivk54ma4ZoTMAFk0oNQa4iu/73C4xN8C3+kME7ZIJqnFAUBwPghJQRsgumeDCCvhVfwwBexOuU3Az9oF/++bj+ePPf3oZ+/CtYwDuCTBVblF4GZ0RbZ8ZmWZCcDUb6s+EG2Ylxlmvqfpd9neV28M7b/oENExvQMNEMcA22+lnQ3q8DIg6a9kdszocsTocAcz/7RrRzgNElfucB6ytb1w9WN9gNp2wOhxxfnYU6y1lwaDKK6BadsfKzbPpBKA1JtjOAyBwDCjVijTiQyERdKclBSVA4JuEnU9fA/Dt4x+sz809DS7VDyVnQV5J2B3Phd/ZfmJ9elfSUCoBAqckSK1nZ/uJUxIgzzS4JiCKAWAxQdP3RRLa2JJqaUFFtO3IMOj6tqS19Y0s2pGr+FDBeoAvsgm2NKytbzAjnyTYiHotSE7B8dP789ZhwzcN4iw6h0SYqDwB52dHzP5/XJzZqCia4JIEwYx0EuHTfiDiIFxk89mLpTSIywyb9750OobPAA1Xg3QKJiRhgAnRMmxpgMV2lMtMKXkDwM8EyGe66is+NGSAYHU4imbCvcevldt//urXsDcXQHYGgDoNx/vPtWOFbIROeJmqjQgRHxIwAK4HaGGGbbAWJvz4t/4kT0WVJmRtgArbbMm18mWqMCFUfEh4Ud50AhcqPsDXv3wR/NoqaPxShInZdOI8SAN8/9news/f/f4g9ltaokz1Q8IJENPI4/3nC2nQVb8svm4bxEtBWfEhYQPg2oTzsyNjS9IJbduXAkkbION6Ya8OYlQ/ZGRACtd5BLHEh4wMgDRMiCk+ZGYAqOfxptmOat/+9q1k1hGyM0CHSujY09DY1Q8JnwnbCJ1K7m/fAvzXD6oQHzJOQMglBSE+4LXAX5X4kLEB4GdCUXwfqhQfMjcA3ExIVXxogQGrw5FR4Ed3t7yPeXJ6UYv40AIDBDoTdCtoukG4LuEFK3X/wiqRTfCt/ia0uFn8xaYPmEgRnzVlE00W4UILyikNuimkSMGju1tO7afp//PSgkzKaSiuHZsq3yS+oGnhBdoVsZPTi6RMEBVvWyu23Vs6m054dXgQ622VxjgLqnM6pqPYamz93nbvUErrCQKnNeGiCXWmwrXqwf3uuZSqHwLOA+pKRcg9pK438qZE8F0RVaYitvii9aRW/RDpthQ5ES6G7H3y/tK2h5NLIG7Vpyw+wMDno9bLIExRCS+zdblu3N8W8aFGAw4efOT9GpURPuKnLLygljvjQsQHGN+Yzk0I+RuBHEj61kQI/yuZHKofamhBpur/YO8Pp+faxgRBbuJDgwmQxRfbQtpVjsILKl2QCe39MuMbU+2+nMWHhlbEVNXvsq/IbDrJXnzIYBCWKc5wchZekJUBbah4mRWfb32LhWls0O1ro/iVf3a0az+38XByyavDg1aJL2jsthRVpeuqv43CCwbg992HIZSZjsZKUYrMW1AT40DXEZrX0oJCq7jN1S9YqPw6Lk27tKO2Cx/te8RCsInbdvFlFgyoayzomshFZI2XEtDkgNx2Y1TaKltQHSbIYndRfGjR3wfkitaAOlPQ1eoHy3fKC+q6c6JtuBSxUwvqz5T9cdXMeQzoTXDHR6sgUfuWpCakSEtVdW/EFWW6Q9S20hVDYrbj/wAzvvLBvG5VRgAAAABJRU5ErkJggg==" alt="" width="38" height="38"></div>
-      <div><h1 id="brand-title">Ang Aking Landas</h1><p id="brand-sub"><span id="brand-sub-t">Life Roadmap Planner</span> <span class="ver">v1.2.1</span></p></div>
+      <div><h1 id="brand-title">Ang Aking Landas</h1><p id="brand-sub"><span id="brand-sub-t">Life Roadmap Planner</span> <span class="ver">v1.2.2</span></p></div>
     </div>
 
     <div class="lang-switch" id="grp-lang" role="group" aria-label="Language">
@@ -1333,7 +1337,7 @@ const STRINGS = {
     categories:'Mga Kategorya', addCategory:'Bagong Kategorya',
     exportBtn:'⬇ I-export', importBtn:'⬆ I-import', resetBtn:'↺ I-reset', sheetsBackupBtn:'☁ I-backup sa Google Sheet',
     notifOn:'Paalala: NAKA-ON', notifOff:'Paalala: NAKA-OFF', notifDenied:'Paalala: HARANG',
-    installApp:'⤓ I-install ang App', installedApp:'✓ Na-install na ang app!',
+    installApp:'I-install ang App', installedApp:'✓ Na-install na ang app!',
     iosInstallHint:'Sa Safari: pindutin ang Share ⬆, pagkatapos "Add to Home Screen".',
     installUnavailable:'Hindi available ang pag-install sa browser na ito.',
     eyebrowLife:'Buhay, Pinaplano', greeting:'Kumusta, manlalakbay 👋',
@@ -1430,7 +1434,7 @@ const STRINGS = {
     categories:'Categories', addCategory:'New Category',
     exportBtn:'⬇ Export', importBtn:'⬆ Import', resetBtn:'↺ Reset', sheetsBackupBtn:'☁ Google Sheet Backup',
     notifOn:'Reminders: ON', notifOff:'Reminders: OFF', notifDenied:'Reminders: BLOCKED',
-    installApp:'⤓ Install App', installedApp:'✓ App installed!',
+    installApp:'Install App', installedApp:'✓ App installed!',
     iosInstallHint:'On Safari: tap Share ⬆, then "Add to Home Screen".',
     installUnavailable:'Install isn\'t available in this browser.',
     eyebrowLife:'Life, Planned', greeting:'Hey there, traveler 👋',
