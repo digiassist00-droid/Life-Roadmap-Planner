@@ -1,0 +1,20 @@
+{
+  "app_id": "life-roadmap-planner",
+  "name": "Life Roadmap Planner (Ang Aking Landas)",
+  "version": "1.2.0",
+  "integration_level": "L0",
+  "stack": "Static single-file PWA (HTML/CSS/JS), localStorage, service worker; hosted on Vercel",
+  "config": {
+    "languages": ["tl", "en"],
+    "themes": ["light", "dark"],
+    "storage": "Browser localStorage (per device); optional Google Sheets backup via the user's own Apps Script; optional Gemini key entered by the user"
+  },
+  "tables_used": [],
+  "functions_used": [],
+  "events": { "emitted": [], "consumed": [] },
+  "health": "/health.json",
+  "version_endpoint": "/version.json",
+  "release_notes_source": "release_notes table (CP); RELEASE_NOTES.json is a copy",
+  "tenant_model": "none (single-user, data stays in the browser)",
+  "notes": "L0 Linked only: no connector, no central login, no tenant data. Not integrated beyond the catalog listing."
+}
